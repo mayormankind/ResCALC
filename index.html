@@ -1,108 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="%PUBLIC_URL%/Screenshot_20230126-174704_1.png" />
-    <meta name="theme-color" content="black" />
-    <meta
-      name="description"
-      content="A resistor value calculator"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/Screenshot_20230126-174704_1.png"/>
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <title>A Resistor Value Calculator</title>
-    <link rel="stylesheet" href="styles.css">
-   <meta name= "refresh"; content="4s">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ResCALC is a resistor value calculator that uses the 4-band colour code. Pick the band colours and see the resistance and tolerance.">
+  <meta name="theme-color" content="#1e293b">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e293b'/%3E%3Crect x='4' y='13' width='24' height='6' rx='3' fill='%23e8dcc3'/%3E%3Crect x='11' y='13' width='3' height='6' fill='%23b45309'/%3E%3Crect x='17' y='13' width='3' height='6' fill='%232563eb'/%3E%3C/svg%3E">
+  <title>ResCALC - Resistor Value Calculator</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app"></div>
-    <div class="logo">        
-        <h2>
-            <div class="cell"></div>
-            ResCALC
-        </h2>
-        <h4>made with 💕 by ManKind</h4>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span> ResCALC</p>
+      <p class="tagline">Read a resistor in seconds</p>
     </div>
-      <main class="wrapper">
-          <div class="inputform">
-              <div class="bands">
-                  <div class="bandColor">
-                      <h2>1st Band</h2>
-                      <div class="color cOne"></div>
-                  </div>
-                  <div class="buttons bone">
-                      <button>Brown</button>
-                      <button>Black</button>
-                      <button>Red</button>
-                      <button>Orange</button>
-                      <button>Yellow</button>
-                      <button>Green</button>
-                      <button>Blue</button>
-                      <button>Violet</button>
-                  </div>
-              </div>
-              <div class="bands">
-                  <div class="bandColor">
-                      <h2>2nd Band</h2>
-                      <div class="color cTwo"></div>
-                  </div>
-                  <div class="buttons btwo">
-                      <button>Brown</button>
-                      <button>Black</button>
-                      <button>Red</button>
-                      <button>Orange</button>
-                      <button>Yellow</button>
-                      <button>Green</button>
-                      <button>Blue</button>
-                      <button>Violet</button>
-                  </div>
-              </div>
-              <div class="bands">
-                  <div class="bandColor">
-                      <h2>3rd Band</h2>
-                      <div class="color cThree"></div>
-                  </div>
-                  <div class="buttons bthree">
-                      <button>Brown</button>
-                      <button>Black</button>
-                      <button>Red</button>
-                      <button>Orange</button>
-                      <button>Yellow</button>
-                      <button>Green</button>
-                      <button>Blue</button>
-                      <button>Violet</button>
-                  </div>
-              </div>
-              <div class="bands">
-                  <div class="bandColor">
-                      <h2>4th Band</h2>
-                      <div class="color cFour"></div>
-                  </div>
-                  <div class="buttons bfour">
-                      <button>Brown</button>
-                      <button>Red</button>
-                      <button>Green</button>
-                      <button>Blue</button>
-                      <button>Violet</button>
-                      <button>Gray</button>
-                      <button>Gold</button>
-                      <button>Silver</button>
-                  </div>
-              </div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <h1>Resistor value calculator</h1>
+      <p>Pick the colour of each band on your resistor and ResCALC works out the resistance and tolerance for you. No more guessing the colour code before class.</p>
+    </section>
+
+    <section class="card layout" aria-label="Resistor calculator">
+      <div class="pickers" id="pickers"></div>
+
+      <div class="result-panel">
+        <h2>Your resistor</h2>
+        <div class="resistor-wrap" aria-hidden="true">
+          <div class="resistor">
+            <div class="band" id="b1"></div>
+            <div class="band" id="b2"></div>
+            <div class="band" id="b3"></div>
+            <div class="band" id="b4"></div>
           </div>
-          <div class="resistorBox">
-              <div class="resistor">
-                  <div id="b1"></div>
-                  <div id="b2"></div>
-                  <div id="b3"></div>
-                  <div id="b4"></div>
-              </div>
-              <div class="resistorValue"></div>
-              <button id="calculate">Calculate</button>
-          </div>
-      </main>
-    <script src="script.js"></script>
+        </div>
+        <p class="band-labels" aria-hidden="true"><span>1st</span><span>2nd</span><span>3rd</span><span>4th</span></p>
+        <p class="selected-line" id="selectedLine">No bands picked yet.</p>
+        <div class="resistor-value" id="resistorValue" aria-live="polite">
+          <p class="result-placeholder">Pick the first three bands, then press Calculate.</p>
+        </div>
+        <p class="breakdown" id="breakdown"></p>
+        <div class="actions">
+          <button type="button" id="calculate">Calculate</button>
+          <button type="button" id="clear" class="secondary">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reference" aria-label="Resistor colour code reference">
+      <h2>Colour code reference</h2>
+      <p>Use this table to check your reading. The first two bands are digits, the third is the multiplier and the fourth is the tolerance.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Colour</th><th>Digit</th><th>Multiplier</th><th>Tolerance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="dot" style="background:#000000"></span>Black</td><td>0</td><td>&times;1</td><td>&mdash;</td></tr>
+            <tr><td><span class="dot" style="background:#8b4513"></span>Brown</td><td>1</td><td>&times;10</td><td>&plusmn;1%</td></tr>
+            <tr><td><span class="dot" style="background:#dc2626"></span>Red</td><td>2</td><td>&times;100</td><td>&plusmn;2%</td></tr>
+            <tr><td><span class="dot" style="background:#ea580c"></span>Orange</td><td>3</td><td>&times;1,000</td><td>&mdash;</td></tr>
+            <tr><td><span class="dot" style="background:#eab308"></span>Yellow</td><td>4</td><td>&times;10,000</td><td>&mdash;</td></tr>
+            <tr><td><span class="dot" style="background:#16a34a"></span>Green</td><td>5</td><td>&times;100,000</td><td>&plusmn;0.5%</td></tr>
+            <tr><td><span class="dot" style="background:#2563eb"></span>Blue</td><td>6</td><td>&times;1,000,000</td><td>&plusmn;0.25%</td></tr>
+            <tr><td><span class="dot" style="background:#7c3aed"></span>Violet</td><td>7</td><td>&times;10,000,000</td><td>&plusmn;0.1%</td></tr>
+            <tr><td><span class="dot" style="background:#6b7280"></span>Gray</td><td>8</td><td>&times;100,000,000</td><td>&plusmn;0.05%</td></tr>
+            <tr><td><span class="dot" style="background:#ffffff"></span>White</td><td>9</td><td>&times;1,000,000,000</td><td>&mdash;</td></tr>
+            <tr><td><span class="dot" style="background:#c9a227"></span>Gold</td><td>&mdash;</td><td>&times;0.1</td><td>&plusmn;5%</td></tr>
+            <tr><td><span class="dot" style="background:#9ca3af"></span>Silver</td><td>&mdash;</td><td>&times;0.01</td><td>&plusmn;10%</td></tr>
+            <tr><td>No band</td><td>&mdash;</td><td>&mdash;</td><td>&plusmn;20%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card story" aria-label="Why ResCALC exists">
+      <h2>Why this exists</h2>
+      <p>I made ResCALC overnight after a 100-level physics practical class. We were reading capacitor and resistor values and most of my mates could not read the colour bands, so I built this for easy reading before the next class. It started as a joke and a quick fix. This version keeps that idea and makes it presentable.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with care by ManKind in 2023</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
